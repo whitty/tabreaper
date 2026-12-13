@@ -1,15 +1,8 @@
-:root {
-  color-scheme: light dark;
-  --tab-active: rgb(6, 112, 204);
-  --tab-selected: rgb(9, 150, 248);
-}
-
 body {
   width: min(40rem, 800px);
   max-height: 600px;
   overflow-x: hidden;
   overflow-y: hidden;
-  color: var(--in-content-text-color);
 }
 
 #match-count {
@@ -44,7 +37,7 @@ body {
 }
 
 .summary-close:hover, .summary-cell:hover {
-  background-color: hsla(0,0%,70%,.2);
+  background-color: var(--hover-bg);
 }
 
 /* space for icon + close-icon */
@@ -167,24 +160,20 @@ span.avoidwrap {
 }
 
 .popup-tabs-button:hover {
-  background-color: light-dark(rgba(0, 0, 0, 0.06), rgba(255, 255, 255, 0.06));
+  background-color: var(--control-bg);
 }
 
 .popup-tabs-button:hover:active {
-  background-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+  background-color: var(--hover-bg);
 }
 
 .popup-tabs-button.selected {
-  box-shadow: 0 -1px 0 var(--tab-active) inset, 0 -4px 0 var(--tab-selected) inset;
-  color: var(--tab-selected);
-}
-
-.popup-tabs-button.selected:hover {
-  color: var(--tab-active);
+  box-shadow: 0 -4px 0 var(--accent) inset;
+  color: var(--accent-text);
 }
 
 .popup-tabs-separator {
-  background-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+  background-color: var(--border);
   width: 1px;
   z-index: 100;
 }
@@ -196,7 +185,7 @@ span.avoidwrap {
 }
 
 .popup-header {
-  border-bottom: 1px solid light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.1));
+  border-bottom: 1px solid var(--border);
   padding: 1em;
 }
 

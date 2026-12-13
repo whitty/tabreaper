@@ -1,6 +1,8 @@
-/* match addons preferences */
+/* match the about:addons card we are shown in.  Its colour comes from
+   Firefox's design tokens (--background-color-box), which we can no longer
+   load (bug 2088635), so copy the values: white / #252428 (Nova, Firefox 157+) */
 :root {
-  background-color: var(--in-content-box-background);
+  --bg: light-dark(#ffffff, #252428);
 }
 
 .low-priority {

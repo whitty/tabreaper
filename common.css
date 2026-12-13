@@ -1,0 +1,91 @@
+/* Firefox-like base styles shared by the popup and the options page.
+ *
+ * Firefox 162 (bug 2088635) stopped extensions loading chrome://global/, so
+ * we can no longer borrow in-content/common.css.  Colours default to the system
+ * ones for light/dark; theme.js overrides them from the active Firefox theme.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: Canvas;
+  --text: CanvasText;
+  --accent: light-dark(rgb(6, 112, 204), rgb(9, 150, 248));
+  --accent-text: var(--accent); /* text in the accent colour */
+  --border: color-mix(in srgb, var(--text) 15%, transparent);
+  --control-border: color-mix(in srgb, var(--text) 45%, transparent);
+  --control-bg: color-mix(in srgb, var(--text) 7%, transparent);
+  --hover-bg: color-mix(in srgb, var(--text) 14%, transparent);
+  --active-bg: color-mix(in srgb, var(--text) 21%, transparent);
+
+  font: message-box;
+  font-size: 15px;
+  accent-color: var(--accent);
+  /* must be explicit, Firefox makes the popup white if there is no background */
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+}
+
+/* :where() keeps these easy to override from the page stylesheets */
+:where(button, select, textarea, input[type="text"]) {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+}
+
+:where(button, select) {
+  min-height: 32px;
+  padding: 4px 15px;
+  background-color: var(--control-bg);
+}
+
+:where(button) {
+  min-width: 6.3em;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+:where(button, select):where(:hover:enabled) {
+  background-color: var(--hover-bg);
+}
+
+:where(button, select):where(:hover:active:enabled) {
+  background-color: var(--active-bg);
+}
+
+:where(button, select, input, textarea):where(:disabled),
+:where(input:disabled + label) {
+  opacity: 0.4;
+}
+
+/* the drop-down list is drawn outside the page, so needs opaque colours */
+:where(option) {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+:where(input[type="text"], textarea) {
+  padding: 6px 8px;
+  background-color: var(--bg);
+}
+
+:where(input[type="checkbox"]) {
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  vertical-align: middle;
+}
+
+:where(a) {
+  color: var(--accent-text);
+}
+
+:where(a, button, select, input, textarea):where(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
