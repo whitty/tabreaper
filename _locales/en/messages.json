@@ -140,8 +140,8 @@
   },
 
   "option-debug-box-enable-label": {
-    "message": "Enable Match Debugging (if requested by support)",
-    "description": "prompt for allowing user to enable match debugging box."
+    "message": "Enable Match Debugging in this session (if requested by support)",
+    "description": "prompt for allowing user to enable match debugging box, suggesting it should only be done if requested by support and including a warning about the setting not persisting."
   }
 
 }
