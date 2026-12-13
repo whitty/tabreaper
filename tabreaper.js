@@ -363,11 +363,12 @@ function summaryRow(tab, args) {
   ico_parent.setAttribute('class', 'summary-close-icon-switcher summary-cell')
 
   let ico = document.createElement("img");
-  let favIconUrl = tab.favIconUrl ? tab.favIconUrl : empty_icon;
-  // avoid security warning accessing this tab favicon
-  if (favIconUrl == 'chrome://mozapps/skin/extensions/extension.svg')
-    favIconUrl = empty_icon;
-  ico.setAttribute('src', favIconUrl);
+  // Show a blank instead of a broken image if favicon can't be loaded.
+  // Firefox 162 (bug 2088635) can no longer load chrome:// icons
+  ico.addEventListener("error", () => {
+    ico.setAttribute('src', empty_icon);
+  }, {once: true});
+  ico.setAttribute('src', tab.favIconUrl || empty_icon);
   ico.setAttribute('height', '16');
   ico.setAttribute('class', 'summary-icon toolbarbutton-icon');
   ico_parent.appendChild(ico);
