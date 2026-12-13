@@ -36,7 +36,7 @@ body {
   display: table-row;
 }
 
-.summary-close:hover, .summary-cell:hover {
+.summary-cell:hover {
   background-color: var(--hover-bg);
 }
 
@@ -74,13 +74,17 @@ body {
   max-width: 16px;
 }
 
-/* from chrome:/skins/global/close-icon.css */
-/* otherwise the close.svg looks black */
+/* Use the icon as a mask so it is drawn in the text colour: extensions can't
+   use context-fill in their own SVGs */
 .summary-close {
-  -moz-context-properties: fill, fill-opacity;
-  color: inherit !important;
-  fill: currentColor;
-  fill-opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: currentColor;
+  mask: url("icons/close.svg") center / 16px no-repeat;
+  forced-color-adjust: none;
 }
 
 .summary-cell {

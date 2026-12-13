@@ -373,13 +373,14 @@ function summaryRow(tab, args) {
   ico_parent.appendChild(ico);
   tr.appendChild(ico_parent);
 
-  let close_ico = document.createElement('img');
-  close_ico.setAttribute('src', 'chrome://global/skin/icons/close.svg')
+  let close_ico = document.createElement('button');
+  close_ico.setAttribute('type', 'button');
   close_ico.setAttribute('class', 'summary-close');
   close_ico.addEventListener("click", (e) => {
     close_one(tab);
   });
   close_ico.setAttribute('title', browser.i18n.getMessage('closeButtonTooltip'))
+  close_ico.setAttribute('aria-label', browser.i18n.getMessage('closeButtonTooltip'))
   ico_parent.appendChild(close_ico);
 
   let entry = document.createElement('span');
