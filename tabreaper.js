@@ -35,6 +35,7 @@ var max_summary_lines = 10;
 
 // substitute I18N
 util.applyI18N(document)
+matching.placeholder = browser.i18n.getMessage("search-query-placeholder");
 
 // UI tabs handling
 

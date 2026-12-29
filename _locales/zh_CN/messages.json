@@ -1,0 +1,152 @@
+{
+  "extensionName": {
+    "message": "Tab Reaper",
+    "description": "Name of the extension."
+  },
+
+  "extensionDescription": {
+    "message": "按网址或标题批量关闭匹配的标签页。",
+    "description": "Description of the extension."
+  },
+
+  "close-button": {
+    "message": "关闭匹配的标签页",
+    "description": "action button to do the closing"
+  },
+
+  "gather-to-end-button": {
+    "message": "移至标签栏末尾",
+    "description": "action button to gather matching tabs at end of this window"
+  },
+
+  "gather-to-this-window-button": {
+    "message": "移至当前窗口",
+    "description": "action button to gather matching tabs from other windows into this window"
+  },
+
+  "closeButtonTooltip": {
+    "message": "关闭此标签页",
+    "description": "instruction on inline single tab close button"
+  },
+
+  "notFoundAlert": {
+    "message": "没有匹配的标签页",
+    "description": "indicates that no matching tabs were found"
+  },
+
+  "pinnedTabsNote": {
+    "message": "（已跳过固定标签页）",
+    "description": "highlights that some tabs were not selected due to pin settings."
+  },
+
+  "pinnedTabsWarning": {
+    "message": "（匹配的固定标签页也会被关闭！）",
+    "description": "highlights that pinned tabs will be closed due to pin settings."
+  },
+
+  "main-tab-url": {
+    "message": "网址",
+    "description": "The main tab selecting the URL search method."
+  },
+
+  "main-tab-title": {
+    "message": "标题",
+    "description": "The main tab selecting the Title search method."
+  },
+
+  "main-tab-duplicates": {
+    "message": "重复标签页",
+    "description": "The main tab selecting the Duplicate search method."
+  },
+
+  "search-query-prompt": {
+    "message": "匹配内容",
+    "description": "The prompt for the search query."
+  },
+
+  "search-query-placeholder": {
+    "message": "输入网址或标题的全部或部分内容",
+    "description": "Hint shown in the empty search box."
+  },
+
+  "search-query-suggestion-label": {
+    "message": "搜索建议",
+    "description": "The label showing suggested queries."
+  },
+
+  "case-sensitive-title-match-label": {
+    "message": "匹配标题时区分大小写",
+    "description": "The form label asking if matches should be case sensitive."
+  },
+
+  "use-regex-title-match-label": {
+    "message": "使用正则表达式",
+    "description": "The form label asking if matches should use regular expression matching (regex)."
+  },
+
+  "all-windows-match-label": {
+    "message": "搜索所有窗口",
+    "description": "Query asking to search all windows (active) or just the current window"
+  },
+
+  "dont-close-pinned-tabs": {
+    "message": "保留固定标签页",
+    "description": "query if pinned tabs should be closed (if pin settings is ask)"
+  },
+
+  "dont-close-current-tab": {
+    "message": "保留当前标签页",
+    "description": "query if current tab should be closed if it matches search"
+  },
+
+  "no-duplicates-found": {
+    "message": "没有重复的标签页",
+    "description": "Report indicating no duplicates found to close."
+  },
+
+  "unicode-failure-warning-prefix": {
+    "message": "如果包含 Unicode 字符的搜索或建议有误，请",
+    "description": "link to issues because the unicode stuff is probably broken (text before link)."
+  },
+  "unicode-failure-warning-link-text": {
+    "message": "报告问题",
+    "description": "link to issues because the unicode stuff is probably broken (the link text)."
+  },
+  "unicode-failure-warning-suffix": {
+    "message": "并附上示例。",
+    "description": "link to issues because the unicode stuff is probably broken (text after the link text)."
+  },
+
+  "matched-summary-prefix": {
+    "message": "找到",
+    "description": "Summarise the result of the query (before the match count)."
+  },
+  "matched-summary-suffix": {
+    "message": "个匹配的标签页",
+    "description": "Summarise the result of the query (after the match count)."
+  },
+
+  "option-close-pinned-tabs-selection": {
+    "message": "固定标签页",
+    "description": "prompt for pinned tabs option."
+  },
+
+  "option-close-pinned-tabs-value-ask": {
+    "message": "每次自行选择",
+    "description": "option to show check-box to choose pinned handling."
+  },
+  "option-close-pinned-tabs-value-preserve": {
+    "message": "始终保留固定标签页",
+    "description": "option to always ignore pinned tabs (preserve them)."
+  },
+  "option-close-pinned-tabs-value-close": {
+    "message": "一并关闭匹配的固定标签页",
+    "description": "option to always allow closing of pinned tabs if the search critera match."
+  },
+
+  "option-debug-box-enable-label": {
+    "message": "仅在本次会话中启用匹配调试（请在技术支持人员要求时开启）",
+    "description": "prompt for allowing user to enable match debugging box, suggesting it should only be done if requested by support and including a warning about the setting not persisting."
+  }
+
+}

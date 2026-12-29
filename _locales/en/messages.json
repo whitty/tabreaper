@@ -64,6 +64,11 @@
     "description": "The prompt for the search query."
   },
 
+  "search-query-placeholder": {
+    "message": "Close tabs matching",
+    "description": "Hint shown in the empty search box."
+  },
+
   "search-query-suggestion-label": {
     "message": "Suggested queries:",
     "description": "The label showing suggested queries."
