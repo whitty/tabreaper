@@ -27,6 +27,9 @@ var close_panel = document.querySelector('#close-panel');
 var no_duplicates = document.querySelector('#no-duplicates');
 var unicode_warning = document.querySelector('#unicode-warning');
 
+// Preserve these tabs across match-list refreshes while the popup is open.
+const keptTabIds = new Set();
+
 var empty_icon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"/>');
 
 // set to true to skip closing - just print what we'd do
@@ -255,12 +258,16 @@ function close_matched() {
   let args = get_args();
   if (args.match || args.by_duplicate) {
     match_tabs(args).then((matched) => {
-      let ids = matched.map((t) => {
+      let ids = matched.filter((t) => !keptTabIds.has(t.id)).map((t) => {
         if (debug_mode) {
           console.log("closed tab: " + t.url);
         }
         return t.id;
       });
+      if (ids.length == 0) {
+        update_summary();
+        return;
+      }
       if (!debug_mode) {
         browser.tabs.remove(ids).then(function(t) {
           update_summary();
@@ -339,6 +346,7 @@ function close_one(tab) {
     console.log("closed tab: " + tab.url);
   else
     browser.tabs.remove(tab.id).then(function() {
+      keptTabIds.delete(tab.id);
       update_summary();
     });
 }
@@ -355,7 +363,7 @@ function focusTab(tab) {
   })
 }
 
-function summaryRow(tab, args) {
+function summaryRow(tab, args, updateCloseButton) {
   let tr = document.createElement("div");
   tr.setAttribute('class', 'summary-row');
 
@@ -383,6 +391,22 @@ function summaryRow(tab, args) {
   close_ico.setAttribute('title', browser.i18n.getMessage('closeButtonTooltip'))
   close_ico.setAttribute('aria-label', browser.i18n.getMessage('closeButtonTooltip'))
   ico_parent.appendChild(close_ico);
+
+  let keep_label = document.createElement('label');
+  keep_label.className = 'summary-cell summary-cell-keep';
+  let keep = document.createElement('input');
+  keep.type = 'checkbox';
+  keep.checked = keptTabIds.has(tab.id);
+  keep.setAttribute('aria-label', browser.i18n.getMessage('keepTabAccessibleLabel', tab.title || tab.url));
+  keep.addEventListener('change', () => {
+    if (keep.checked)
+      keptTabIds.add(tab.id);
+    else
+      keptTabIds.delete(tab.id);
+    updateCloseButton();
+  });
+  keep_label.append(keep, browser.i18n.getMessage('keepTabLabel'));
+  tr.appendChild(keep_label);
 
   let entry = document.createElement('span');
   if (args.by_title) {
@@ -418,7 +442,10 @@ function update_summary_immediate() {
     setSuggestions([])
 
     match_tabs(args).then((matched) => {
-      close_button.disabled = matched.length == 0;
+      function updateCloseButton() {
+        close_button.disabled = !matched.some((tab) => !keptTabIds.has(tab.id));
+      }
+      updateCloseButton();
 
       let gather_key = args.all_windows ?  "gather-to-this-window-button" : "gather-to-end-button"
       gather_button.innerText = browser.i18n.getMessage(gather_key);
@@ -428,7 +455,7 @@ function update_summary_immediate() {
       while (table.firstChild)
         table.removeChild(table.firstChild);
       matched.forEach((tab) => {
-        table.appendChild(summaryRow(tab, args));
+        table.appendChild(summaryRow(tab, args, updateCloseButton));
       });
       if (matched.length == 0)
         table.appendChild(notFoundRow());

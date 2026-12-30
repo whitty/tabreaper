@@ -94,6 +94,10 @@ body {
   vertical-align: middle;
 }
 
+.summary-cell-keep {
+  padding-inline-end: 0.5em;
+}
+
 .summary-cell-url {
   width: 100%;
 }

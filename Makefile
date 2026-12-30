@@ -28,6 +28,7 @@ NODE := node
 test: icons
 	@node -r jsdom </dev/null 2>/dev/null || npm install
 	node test/util_test.js
+	node --test test/popup_test.js
 	$(foreach js,$(wildcard *.json _locales/*/*.json),node $(js) && ) true
 	web-ext lint
 

@@ -29,6 +29,22 @@
     "description": "instruction on inline single tab close button"
   },
 
+  "keepTabLabel": {
+    "message": "Keep",
+    "description": "Checkbox label for keeping a tab during bulk close."
+  },
+
+  "keepTabAccessibleLabel": {
+    "message": "Keep $TAB$ when closing matched tabs",
+    "description": "Accessible name for a per-tab keep checkbox.",
+    "placeholders": {
+      "tab": {
+        "content": "$1",
+        "example": "An open tab"
+      }
+    }
+  },
+
   "notFoundAlert": {
     "message": "Not found",
     "description": "indicates that no matching tabs were found"
