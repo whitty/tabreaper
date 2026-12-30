@@ -16,6 +16,7 @@ Features:
  - Choose case sensitivity
  - Search by regex
  - Close individual tabs from the list
+ - Mark individual matches to keep when using "Close them!"
  - Close duplicate tabs
  - Support for IDN domain names
 
